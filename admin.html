@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>অ্যাডমিন প্যানেল</title>
+    <style>
+        body{font-family:Arial,sans-serif;background-color:#f4f7f6;margin:0;padding:20px}.container{max-width:1200px;margin:auto;background-color:#fff;padding:25px;border-radius:8px;box-shadow:0 4px 8px rgba(0,0,0,.1)}h1,h2{color:#333;text-align:center}#stats{display:flex;justify-content:center;gap:20px;margin-bottom:20px}.stat-box{background-color:#eef;padding:15px 25px;border-radius:8px;text-align:center}.stat-box h3{margin:0 0 5px 0;color:#007bff}#userTable{width:100%;border-collapse:collapse;margin-top:20px}#userTable th,#userTable td{border:1px solid #ddd;padding:12px;text-align:left}#userTable th{background-color:#007bff;color:#fff}#userTable tr:nth-child(even){background-color:#f2f2f2}#userTable tr:hover{background-color:#ddd}#loader{text-align:center;font-size:1.2rem;padding:20px}.hidden{display:none}
+    </style>
+</head>
+<body>
+
+    <div id="admin-content" class="hidden">
+        <div class="container">
+            <h1>অ্যাডমিন ড্যাশবোর্ড</h1>
+            <div id="stats">
+                <div class="stat-box">
+                    <h3>মোট ব্যবহারকারী</h3>
+                    <p id="total-users">০</p>
+                </div>
+            </div>
+            <h2>ব্যবহারকারীদের তালিকা</h2>
+            <table id="userTable">
+                <thead><tr><th>নাম</th><th>ইমেইল</th><th>ব্যালেন্স (৳)</th><th>কয়েন</th><th>প্ল্যান</th></tr></thead>
+                <tbody id="user-data"></tbody>
+            </table>
+            <div id="loader">ডেটা লোড হচ্ছে...</div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/8.6.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.6.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.6.1/firebase-firestore.js"></script>
+
+    <script>
+        // আপনার দেওয়া Firebase কনফিগারেশন
+        const firebaseConfig = {
+            apiKey: "AIzaSyAArEKBw4h2lV_L8GES05HZVLAiAXbwOik",
+            authDomain: "test-5d370.firebaseapp.com",
+            projectId: "test-5d370",
+            storageBucket: "test-5d370.firebasestorage.app",
+            messagingSenderId: "525548367065",
+            appId: "1:525548367065:web:c9595f388ee9e6b0b822c8",
+            measurementId: "G-WGYTPMY9DM"
+        };
+        
+        // Firebase ইনিশিয়ালাইজ করুন
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        const adminContent = document.getElementById('admin-content');
+        const loader = document.getElementById('loader');
+
+        // নিরাপত্তা ব্যবস্থা
+        function checkPassword() {
+            const secretPassword = 'admin123'; // <-- গুরুত্বপূর্ণ: এই পাসওয়ার্ডটি পরিবর্তন করে নিন
+            const enteredPassword = prompt('অ্যাডমিন প্যানেলে প্রবেশের জন্য পাসওয়ার্ড দিন:');
+
+            if (enteredPassword === secretPassword) {
+                adminContent.classList.remove('hidden');
+                fetchAllUsers();
+            } else {
+                alert('ভুল পাসওয়ার্ড! প্রবেশাধিকার নেই।');
+                document.body.innerHTML = '<h1 style="text-align:center;color:red;">প্রবেশাধিকার নেই</h1>';
+            }
+        }
+
+        // সকল ব্যবহারকারীর ডেটা নিয়ে আসার ফাংশন
+        async function fetchAllUsers() {
+            const userTableBody = document.getElementById('user-data');
+            const totalUsersDisplay = document.getElementById('total-users');
+            userTableBody.innerHTML = '';
+
+            try {
+                const snapshot = await db.collection('users').get();
+                if (snapshot.empty) {
+                    loader.textContent = 'কোনো ব্যবহারকারী পাওয়া যায়নি।';
+                    return;
+                }
+                let userCount = 0;
+                snapshot.forEach(doc => {
+                    userCount++;
+                    const userData = doc.data();
+                    const row = `<tr>
+                                    <td>${userData.name}</td>
+                                    <td>${userData.email}</td>
+                                    <td>${userData.balance.toFixed(2)}</td>
+                                    <td>${userData.coins}</td>
+                                    <td>${userData.plan}</td>
+                               </tr>`;
+                    userTableBody.innerHTML += row;
+                });
+                totalUsersDisplay.textContent = userCount;
+                loader.classList.add('hidden');
+            } catch (error) {
+                console.error("ডেটা আনতে সমস্যা হয়েছে: ", error);
+                loader.textContent = 'ডেটা লোড করতে ব্যর্থ!';
+            }
+        }
+
+        // পেজ লোড হওয়ার সাথে সাথে পাসওয়ার্ড চাইবে
+        checkPassword();
+    </script>
+</body>
+</html>

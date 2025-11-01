@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>আমার ওয়েবসাইট</title>
+    <style>
+        body{font-family:Arial,sans-serif;margin:0;background-color:#f0f2f5;display:flex;justify-content:center;align-items:center;min-height:100vh}.btn{width:100%;padding:12px;border:none;border-radius:5px;cursor:pointer;font-size:1rem;font-weight:700;color:#fff}.hidden{display:none}.auth-container{background-color:#fff;padding:2rem;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,.15);width:100%;max-width:400px;text-align:center}.auth-container h2{margin-bottom:1.5rem;color:#333}.input-group{margin-bottom:1.2rem;text-align:left}.input-group label{display:block;margin-bottom:5px;color:#555;font-weight:600}.input-group input{width:100%;padding:10px;border:1px solid #ddd;border-radius:5px;box-sizing:border-box}.btn-login{background-color:#007bff}.btn-login:hover{background-color:#0056b3}.btn-signup{background-color:#28a745}.btn-signup:hover{background-color:#218838}.extra-links{margin-top:1.5rem}.extra-links a{color:#007bff;text-decoration:none;font-weight:600}.extra-links a:hover{text-decoration:underline}#main-page{width:100%;max-width:1200px;align-self:flex-start}.header{background-color:#333;color:#fff;padding:1rem;text-align:center;display:flex;justify-content:space-between;align-items:center}.header h1{margin:0;font-size:1.5rem}.nav{display:flex;justify-content:center;background-color:#444;flex-wrap:wrap}.nav a{color:#fff;padding:14px 20px;text-decoration:none;text-align:center;cursor:pointer}.nav a:hover,.nav a.active{background-color:#555}.main-container{padding:1rem}.content-section{background-color:#fff;padding:2rem;margin-top:1rem;border-radius:5px;box-shadow:0 2px 4px rgba(0,0,0,.1)}.vip-plans{display:flex;justify-content:space-around;flex-wrap:wrap;gap:1rem}.plan{border:1px solid #ddd;border-radius:10px;padding:1.5rem;width:250px;text-align:center;box-shadow:0 4px 8px rgba(0,0,0,.1);transition:transform .2s}.plan:hover{transform:translateY(-5px)}.plan h3{color:#007bff}.plan .price{font-size:1.5rem;font-weight:700;margin:1rem 0}.plan .daily-reward{color:#28a745;margin-bottom:1rem}.btn-buy{background-color:#28a745}.form-group{margin-bottom:1rem}.form-group label{display:block;margin-bottom:5px}.form-group input{width:100%;padding:8px;box-sizing:border-box}#logoutBtn{background-color:#dc3545;padding:8px 16px;border-radius:5px;cursor:pointer;border:none;color:#fff;font-weight:700}
+    </style>
+</head>
+<body>
+
+    <!-- লগইন পেজ -->
+    <div id="login-page">
+        <div class="auth-container">
+            <h2>লগইন করুন</h2>
+            <form id="login-form">
+                <div class="input-group"><label for="login-email">ইমেইল</label><input type="email" id="login-email" required></div>
+                <div class="input-group"><label for="login-password">পাসওয়ার্ড</label><input type="password" id="login-password" required></div>
+                <button type="submit" class="btn btn-login">লগইন</button>
+            </form>
+            <div class="extra-links"><p>অ্যাকাউন্ট নেই? <a href="#" onclick="showSignupPage()">এখানে সাইন আপ করুন</a></p></div>
+        </div>
+    </div>
+
+    <!-- সাইন আপ পেজ -->
+    <div id="signup-page" class="hidden">
+        <div class="auth-container">
+            <h2>নতুন অ্যাকাউন্ট তৈরি করুন</h2>
+            <form id="signup-form">
+                <div class="input-group"><label for="signup-name">নাম</label><input type="text" id="signup-name" required></div>
+                <div class="input-group"><label for="signup-email">ইমেইল</label><input type="email" id="signup-email" required></div>
+                <div class="input-group"><label for="signup-password">পাসওয়ার্ড</label><input type="password" id="signup-password" required></div>
+                <button type="submit" class="btn btn-signup">সাইন আপ</button>
+            </form>
+            <div class="extra-links"><p>ইতিমধ্যে একটি অ্যাকাউন্ট আছে? <a href="#" onclick="showLoginPage()">এখানে লগইন করুন</a></p></div>
+        </div>
+    </div>
+
+    <!-- মূল পেজ -->
+    <div id="main-page" class="hidden">
+        <header class="header"><h1>আমার ওয়েবসাইট</h1><button id="logoutBtn">লগআউট</button></header>
+        <nav class="nav">
+            <a class="nav-link active" onclick="showSection('profile', this)">প্রোফাইল</a>
+            <a class="nav-link" onclick="showSection('free-tasks', this)">ফ্রী টাস্ক</a>
+            <a class="nav-link" onclick="showSection('vip-tasks', this)">ভিআইপি টাস্ক</a>
+            <a class="nav-link" onclick="showSection('deposit', this)">ডিপোজিট</a>
+            <a class="nav-link" onclick="showSection('withdraw', this)">উত্তোলন</a>
+        </nav>
+        <div class="main-container">
+            <div id="profile" class="content-section"><h2>আমার প্রোফাইল</h2><p><strong>নাম:</strong> <span id="user-name"></span></p><p><strong>ইমেইল:</strong> <span id="user-email"></span></p><p><strong>বর্তমান ব্যালেন্স:</strong> <span id="user-balance"></span></p><p><strong>মোট কয়েন:</strong> <span id="user-coins"></span></p></div>
+            <div id="free-tasks" class="content-section hidden"><h2>ফ্রী টাস্ক</h2><p>এখানে প্রতিদিনের ফ্রী টাস্কগুলো দেখানো হবে।</p></div>
+            <div id="vip-tasks" class="content-section hidden"><h2>ভিআইপি টাস্ক প্ল্যান</h2><div class="vip-plans"><div class="plan"><h3>প্ল্যান ১</h3><p class="price">৳ ৫০০</p><p class="daily-reward">প্রতিদিন ১০০ কয়েন</p><button class="btn btn-buy">কিনুন</button></div><div class="plan"><h3>প্ল্যান ২</h3><p class="price">৳ ১০০০</p><p class="daily-reward">প্রতিদিন ২২০ কয়েন</p><button class="btn btn-buy">কিনুন</button></div><div class="plan"><h3>প্ল্যান ৩</h3><p class="price">৳ ২৫০০</p><p class="daily-reward">প্রতিদিন ৬০০ কয়েন</p><button class="btn btn-buy">কিনুন</button></div></div></div>
+            <div id="deposit" class="content-section hidden"><h2>ডিপোজিট</h2><form><div class="form-group"><label for="deposit-amount">টাকার পরিমাণ</label><input type="number" id="deposit-amount" placeholder="এখানে টাকার পরিমাণ লিখুন"></div><button type="submit" class="btn btn-login">ডিপোজিট করুন</button></form></div>
+            <div id="withdraw" class="content-section hidden"><h2>উত্তোলন</h2><form><div class="form-group"><label for="withdraw-amount">টাকার পরিমাণ</label><input type="number" id="withdraw-amount" placeholder="এখানে টাকার পরিমাণ লিখুন"></div><button type="submit" class="btn btn-login">উত্তোলন করুন</button></form></div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/8.6.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.6.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.6.1/firebase-firestore.js"></script>
+
+    <script>
+        // আপনার দেওয়া Firebase কনফিগারেশন
+        const firebaseConfig = {
+            apiKey: "AIzaSyAArEKBw4h2lV_L8GES05HZVLAiAXbwOik",
+            authDomain: "test-5d370.firebaseapp.com",
+            projectId: "test-5d370",
+            storageBucket: "test-5d370.firebasestorage.app",
+            messagingSenderId: "525548367065",
+            appId: "1:525548367065:web:c9595f388ee9e6b0b822c8",
+            measurementId: "G-WGYTPMY9DM"
+        };
+
+        // Firebase ইনিশিয়ালাইজ করুন
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+
+        // HTML এলিমেন্টগুলো সিলেক্ট করুন
+        const loginPage=document.getElementById("login-page"),signupPage=document.getElementById("signup-page"),mainPage=document.getElementById("main-page"),loginForm=document.getElementById("login-form"),signupForm=document.getElementById("signup-form"),logoutBtn=document.getElementById("logoutBtn"),userNameDisplay=document.getElementById("user-name"),userEmailDisplay=document.getElementById("user-email"),userBalanceDisplay=document.getElementById("user-balance"),userCoinsDisplay=document.getElementById("user-coins");function showLoginPage(){loginPage.classList.remove("hidden"),signupPage.classList.add("hidden"),mainPage.classList.add("hidden")}function showSignupPage(){loginPage.classList.add("hidden"),signupPage.classList.remove("hidden"),mainPage.classList.add("hidden")}function showMainPage(){loginPage.classList.add("hidden"),signupPage.classList.add("hidden"),mainPage.classList.remove("hidden")}auth.onAuthStateChanged(e=>{e?(showMainPage(),fetchUserData(e.uid)):showLoginPage()}),signupForm.addEventListener("submit",e=>{e.preventDefault();const t=signupForm["signup-name"].value,a=signupForm["signup-email"].value,s=signupForm["signup-password"].value;auth.createUserWithEmailAndPassword(a,s).then(e=>{const a=e.user;db.collection("users").doc(a.uid).set({name:t,email:a.email,balance:0,coins:0,plan:"free"}).then(()=>{signupForm.reset()})}).catch(e=>{alert("ত্রুটি: "+e.message)})}),loginForm.addEventListener("submit",e=>{e.preventDefault();const t=loginForm["login-email"].value,a=loginForm["login-password"].value;auth.signInWithEmailAndPassword(t,a).then(e=>{loginForm.reset()}).catch(e=>{alert("ত্রুটি: "+e.message)})}),logoutBtn.addEventListener("click",()=>{auth.signOut()});function fetchUserData(e){const t=db.collection("users").doc(e);t.onSnapshot(e=>{e.exists?(console.log(e.data()),userNameDisplay.textContent=e.data().name,userEmailDisplay.textContent=e.data().email,userBalanceDisplay.textContent=`৳ ${e.data().balance.toFixed(2)}`,userCoinsDisplay.textContent=e.data().coins):console.log("ব্যবহারকারীর তথ্য পাওয়া যায়নি!")},e=>{console.error("তথ্য আনতে সমস্যা হয়েছে: ",e)})}function showSection(e,t){document.querySelectorAll(".content-section").forEach(e=>{e.classList.add("hidden")}),document.getElementById(e).classList.remove("hidden"),document.querySelectorAll(".nav-link").forEach(e=>{e.classList.remove("active")}),t.classList.add("active")}
+    </script>
+</body>
+</html>
